@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Clinic Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            width: 100%;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .form-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+        
+        .form-header p {
+            font-size: 15px;
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+        
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #333;
+            background: #fafafa;
+            transition: all 0.2s;
+        }
+        
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .time-slots-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        
+        .time-slots-label label {
+            margin: 0;
+        }
+        
+        .slot-count {
+            font-size: 12px;
+            color: #666;
+            background: #f0f0f0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+        }
+        
+        .time-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .time-slot {
+            position: relative;
+        }
+        
+        .time-slot input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .time-slot-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafafa;
+        }
+        
+        .time-slot input[type="radio"]:checked + .time-slot-label {
+            border-color: #0066cc;
+            background: #e6f0ff;
+        }
+        
+        .time-slot-label:hover {
+            border-color: #0066cc;
+        }
+        
+        .slot-time {
+            font-weight: 500;
+            font-size: 14px;
+            color: #1a1a1a;
+        }
+        
+        .slot-available {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .slot-full {
+            color: #cc3333;
+            font-weight: 500;
+        }
+        
+        .time-slot input:disabled + .time-slot-label {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f0f0f0;
+        }
+        
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        button:hover:not(:disabled) {
+            background: #0052a3;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .error-message {
+            color: #cc3333;
+            font-size: 13px;
+            margin-top: 0.5rem;
+        }
+        
+        .success-message {
+            color: #339933;
+            font-size: 13px;
+            margin-top: 0.5rem;
+        }
+        
+        .required {
+            color: #cc3333;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Store Clinic Sign Up</h1>
+            <p>Book your free 20-minute store audit</p>
+        </div>
+
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="merchantName">Merchant Name <span class="required">*</span></label>
+                <input type="text" id="merchantName" name="merchantName" required placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label for="merchantEmail">Email <span class="required">*</span></label>
+                <input type="text" id="merchantEmail" name="merchantEmail" required placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="storeName">Store Name <span class="required">*</span></label>
+                <input type="text" id="storeName" name="storeName" required placeholder="Your store name">
+            </div>
+
+            <div class="form-group">
+                <label for="storeURL">Store URL <span class="required">*</span></label>
+                <input type="text" id="storeURL" name="storeURL" required placeholder="https://yourstore.com">
+            </div>
+
+            <div class="form-group">
+                <label for="auditRequest">What would you like us to audit? <span class="required">*</span></label>
+                <textarea id="auditRequest" name="auditRequest" required placeholder="Tell us what areas you'd like feedback on..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <div class="time-slots-label">
+                    <label>Available Time Slot <span class="required">*</span></label>
+                    <div class="slot-count"><span id="totalSlots">18</span> spots remaining</div>
+                </div>
+                <div class="time-slots-grid" id="timeSlotsGrid"></div>
+                <div id="timeSlotError" class="error-message"></div>
+            </div>
+
+            <button type="submit" id="submitBtn">Book Your Spot</button>
+            <div id="formMessage"></div>
+        </form>
+    </div>
+
+    <script>
+        const TIME_SLOTS = [
+            "16:00-16:20",
+            "16:20-16:40",
+            "16:40-17:00",
+            "17:00-17:20",
+            "17:20-17:40",
+            "17:40-18:00"
+        ];
+        const SLOTS_PER_TIME = 3;
+        const ZAPIER_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/5029667/46ekuzr/";
+
+        const form = document.getElementById('bookingForm');
+        const timeSlotsGrid = document.getElementById('timeSlotsGrid');
+        const submitBtn = document.getElementById('submitBtn');
+        const formMessage = document.getElementById('formMessage');
+
+        function getBookings() {
+            const bookings = localStorage.getItem('storeClinicBookings');
+            return bookings ? JSON.parse(bookings) : {};
+        }
+
+        function saveBooking(timeSlot) {
+            const bookings = getBookings();
+            bookings[timeSlot] = (bookings[timeSlot] || 0) + 1;
+            localStorage.setItem('storeClinicBookings', JSON.stringify(bookings));
+        }
+
+        function getAvailableSlots(timeSlot) {
+            const bookings = getBookings();
+            return SLOTS_PER_TIME - (bookings[timeSlot] || 0);
+        }
+
+        function updateSlotDisplay() {
+            let totalAvailable = 0;
+            TIME_SLOTS.forEach((slot, index) => {
+                const available = getAvailableSlots(slot);
+                totalAvailable += available;
+                const radio = document.getElementById(`slot-${index}`);
+                const label = document.querySelector(`label[for="slot-${index}"]`);
+                
+                if (available <= 0) {
+                    radio.disabled = true;
+                    label.querySelector('.slot-available').innerHTML = '<span class="slot-full">Full</span>';
+                } else {
+                    radio.disabled = false;
+                    label.querySelector('.slot-available').textContent = `${available} spot${available !== 1 ? 's' : ''} left`;
+                }
+            });
+            document.getElementById('totalSlots').textContent = totalAvailable;
+        }
+
+        TIME_SLOTS.forEach((slot, index) => {
+            const div = document.createElement('div');
+            div.className = 'time-slot';
+            
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.id = `slot-${index}`;
+            radio.name = 'timeSlot';
+            radio.value = slot;
+            radio.required = true;
+            
+            const label = document.createElement('label');
+            label.htmlFor = `slot-${index}`;
+            label.className = 'time-slot-label';
+            label.innerHTML = `
+                <span class="slot-time">${slot}</span>
+                <span class="slot-available"></span>
+            `;
+            
+            div.appendChild(radio);
+            div.appendChild(label);
+            timeSlotsGrid.appendChild(div);
+        });
+
+        updateSlotDisplay();
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const selectedSlot = document.querySelector('input[name="timeSlot"]:checked');
+            if (!selectedSlot) {
+                document.getElementById('timeSlotError').textContent = 'Please select a time slot';
+                return;
+            }
+
+            const formData = {
+                Merchant_Name: document.getElementById('merchantName').value,
+                Merchant_Email: document.getElementById('merchantEmail').value,
+                Store_Name: document.getElementById('storeName').value,
+                Store_URL: document.getElementById('storeURL').value,
+                Store_Audit_Request: document.getElementById('auditRequest').value,
+                Time_Requested: selectedSlot.value,
+                Submission_Time: new Date().toLocaleString()
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            formMessage.innerHTML = '';
+
+            try {
+                const response = await fetch(ZAPIER_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    saveBooking(selectedSlot.value);
+                    updateSlotDisplay();
+                    formMessage.innerHTML = '<div class="success-message">✓ You\'re booked! Check your email for confirmation details.</div>';
+                    form.reset();
+                    document.getElementById('timeSlotError').textContent = '';
+                    submitBtn.textContent = 'Book Your Spot';
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                formMessage.innerHTML = '<div class="error-message">⚠ Something went wrong. Please try again or email support.</div>';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Book Your Spot';
+            }
+        });
+    </script>
+</body>
+</html>
